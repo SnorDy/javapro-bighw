@@ -1,0 +1,17 @@
+services:
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:${TEXTLAB_DB_PORT:-55432}:5432"
+    environment:
+      POSTGRES_DB: textlab
+      POSTGRES_USER: ${TEXTLAB_DB_USER:-textlab}
+      POSTGRES_PASSWORD: ${TEXTLAB_DB_PASSWORD:?Set TEXTLAB_DB_PASSWORD in .env or the environment}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    stop_grace_period: 30s
+
+volumes:
+  postgres-data:
